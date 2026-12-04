@@ -38,8 +38,9 @@
                 programs.biome.enable = true;
               }).config.build.wrapper;
             repo-hooks = inputs.repo-hooks.lib.mkRepoHooks {
+              inherit pkgs;
               # Registering config-based hooks needs Git 2.54+, newer than the git in this flake's nixpkgs.
-              pkgs = inputs.repo-hooks.inputs.nixpkgs.legacyPackages.${system};
+              git = inputs.repo-hooks.inputs.nixpkgs.legacyPackages.${system}.git;
               hk = inputs.repo-hooks.packages.${system}.hk;
               schema = "${inputs.repo-hooks.inputs.hk}/pkl/Config.pkl";
               checkSrc = ./.;
